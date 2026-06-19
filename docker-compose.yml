@@ -1,0 +1,50 @@
+services:
+
+  oracle-global:
+
+    image: gvenzl/oracle-xe
+
+    container_name: Eshop-global
+
+    ports:
+      - "1520:1521"
+
+    environment:
+      ORACLE_PASSWORD: Eshop
+
+    volumes:
+      - ./global:/scripts/global
+      - ./init:/init
+
+
+  oracle-site1:
+
+    image: gvenzl/oracle-xe
+
+    container_name: Eshop-site1
+
+    ports:
+      - "1523:1521"
+
+    environment:
+      ORACLE_PASSWORD: Eshop
+
+    volumes:
+      - ./site1:/scripts/site1
+      - ./init:/init
+
+  oracle-site2:
+
+    image: gvenzl/oracle-xe
+
+    container_name: Eshop-site2
+
+    ports:
+      - "1522:1521"
+
+    environment:
+      ORACLE_PASSWORD: Eshop
+
+    volumes:
+      - ./site2:/scripts/site2
+      - ./init:/init
